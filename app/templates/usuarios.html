@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios registrados</title>
+</head>
+<body>
+    <h1>Usuarios registrados</h1>
+    <ul>
+        {% for usuario in usuarios %}
+            <li>{{ usuario }}</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{{ url_for('index') }}">Volver al inicio</a></p>
+</body>
+</html>
