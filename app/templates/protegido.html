@@ -1,0 +1,37 @@
+<!-- templates/protegido.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Página protegida</title>
+</head>
+<body>
+    <h1>¡Bienvenido {{ username }} a nuestra página de compra!</h1>
+
+    <p>Gracias por iniciar sesión. ¿Quieres saber más sobre nosotros?</p>
+
+    <!-- Botón que revela la descripción con JavaScript -->
+    <button onclick="document.getElementById('descripcion').style.display='block'">
+        Ver descripción de la empresa
+    </button>
+
+    <!-- Enlace para ver carrito -->
+    <p><a href="{{ url_for('ver_carrito') }}">Ver carrito de compras</a></p>
+
+    <!-- Enlace para ver productos -->
+    <p><a href="{{ url_for('productos') }}">Ver productos disponibles</a></p>
+
+    <!-- Contenido oculto hasta que se presiona el botón -->
+    <div id="descripcion" style="display:none; margin-top: 15px;">
+        <h2>Descripción de la Empresa</h2>
+        <p>Somos una empresa dedicada a ofrecer las mejores comidas artesanales, 
+           con ingredientes frescos y sabores auténticos. Nuestra misión es llevar calidad y sabor a tu mesa.</p>
+        <!-- Imagen representativa -->
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="Comida artesanal" width="400" style="border-radius: 10px;">
+
+    </div>
+
+    <p><a href="{{ url_for('logout') }}">Cerrar sesión</a></p>
+    <p><a href="{{ url_for('index') }}">Volver al inicio</a></p>
+</body>
+</html>

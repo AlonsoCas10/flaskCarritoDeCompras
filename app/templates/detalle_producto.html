@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ producto.nombre }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+            background-color: #f7f7f7;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .botones {
+            margin-top: 20px;
+        }
+
+        .botones a {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 10px 15px;
+            background-color: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .botones a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ producto.nombre }}</h1>
+
+    {% if producto.imagen %}
+        <img src="{{ producto.imagen }}" alt="Imagen de {{ producto.nombre }}">
+        <p>{{ producto.imagen }}</p>  <!-- Aquí -->
+    {% endif %}
+
+    <div class="info">
+        <p><strong>Precio:</strong> ${{ producto.precio }}</p>
+        <p><strong>Descripción:</strong> {{ producto.descripcion }}</p>
+
+        <p><strong>Ingredientes:</strong></p>
+        <ul>
+            {% for ingrediente in producto.ingredientes %}
+                <li>{{ ingrediente }}</li>
+            {% endfor %}
+        </ul>
+
+        <p><strong>Aconpañamiento:</strong></p>
+        <pre>{{ producto.acompañamiento}}</pre>
+    </div>
+
+    <div class="botones">
+        <a href="{{ url_for('agregar_al_carrito', producto_id=producto_id) }}">Agregar al carrito</a>
+        <a href="{{ url_for('productos') }}">Volver</a>
+    </div>
+</body>
+</html>

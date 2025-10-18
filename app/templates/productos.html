@@ -1,0 +1,14 @@
+<h1>Productos Disponibles</h1>
+
+<ul>
+  {% for id, producto in productos.items() %}
+    <li>
+      {{ producto.nombre }} - ${{ producto.precio }}
+      <a href="{{ url_for('agregar_al_carrito', producto_id=id) }}">Agregar al carrito</a>
+      <a href="{{ url_for('detalle_producto', producto_id=id) }}" style="margin-left: 10px;">Detalle</a>
+    </li>
+  {% endfor %}
+</ul>
+
+<p><a href="{{ url_for('protegido') }}">Volver</a></p>
+

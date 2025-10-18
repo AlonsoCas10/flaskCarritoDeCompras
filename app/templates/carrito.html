@@ -1,0 +1,77 @@
+<!-- templates/carrito.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tu Carrito</title>
+</head>
+<body>
+    <h1>Tu Carrito de Compras</h1>
+    {% if carrito %}
+        <ul>
+            {% for item in carrito %}
+                <li>{{ item.nombre }} - S/{{ item.precio }}</li>
+            {% endfor %}
+        </ul>
+        <p><strong>Total: S/{{ total }}</strong></p>
+        <!-- Formulario para generar pago -->
+<form id="form-metodo" style="display: none;">
+    <p>Selecciona un método de pago:</p>
+    <input type="radio" name="metodo_pago" value="yape" required> Pagar por Yape<br>
+    <input type="radio" name="metodo_pago" value="cuenta"> Pagar por cuenta bancaria<br><br>
+    <button type="button" onclick="mostrarMetodoPago()">Confirmar método de pago</button>
+</form>
+
+<!-- Imagen QR oculta inicialmente -->
+<div id="qr-container" style="display: none;">
+    <h3>Escanea el código QR con tu app:</h3>
+    <img id="qr-imagen" src="" alt="QR de pago" width="300">
+</div>
+
+<!-- Texto cuenta bancaria oculta inicialmente -->
+<div id="cuenta-container" style="display: none;">
+    <h3>Cuenta bancaria para transferencia:</h3>
+    <p id="numero-cuenta" style="font-weight: bold; font-size: 1.2em;"></p>
+</div>
+
+<!-- Botón que activa el formulario -->
+<button onclick="mostrarFormulario()">Generar pago</button>
+
+<script>
+    function mostrarFormulario() {
+        document.getElementById("form-metodo").style.display = "block";
+        document.getElementById("qr-container").style.display = "none";
+        document.getElementById("cuenta-container").style.display = "none";
+    }
+
+    function mostrarMetodoPago() {
+        const metodo = document.querySelector('input[name="metodo_pago"]:checked');
+        const qr = document.getElementById("qr-imagen");
+        const qrContainer = document.getElementById("qr-container");
+        const cuentaContainer = document.getElementById("cuenta-container");
+        const numeroCuenta = document.getElementById("numero-cuenta");
+
+        if (metodo) {
+            if (metodo.value === "yape") {
+                qr.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkmNmOFlVE2N8rNR7ot1JI_VPqFk5bicye4P5oWwmXxYgrJIfF6tko8PMWbfcLMsB99cY&usqp=CAU";  // reemplaza con tu imagen QR real
+                qrContainer.style.display = "block";
+                cuentaContainer.style.display = "none";
+            } else if (metodo.value === "cuenta") {
+                numeroCuenta.textContent = "2342-34242-342532";  // Número de cuenta que quieres mostrar
+                cuentaContainer.style.display = "block";
+                qrContainer.style.display = "none";
+            }
+        } else {
+            alert("Por favor selecciona un método de pago.");
+        }
+    }
+</script>
+
+    {% else %}
+        <p>Tu carrito está vacío.</p>
+    {% endif %}
+    
+    <p><a href="{{ url_for('protegido') }}">Volver a la página protegida</a></p>
+    <p><a href="{{ url_for('logout') }}">Cerrar sesión</a></p>
+</body>
+</html>
